@@ -29,12 +29,6 @@
     }
 
     header {
-      /* Coloca el bloque de textos a la izquierda y el botón de Drive a la derecha */
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
       /* Degradado de color en diagonal entre dos tonos */
       background: linear-gradient(135deg, #1e293b, #1d4ed8);
       padding: 28px 32px;
@@ -43,10 +37,18 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
+    /* Pone el título y el botón de Drive uno al lado del otro */
+    .fila-titulo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
     header h1 {
       font-size: 2rem;
       color: #ffffff;
-      margin-bottom: 6px;
     }
 
     header p {
@@ -54,23 +56,22 @@
       font-size: 0.98rem;
     }
 
-    /* Botón para la carpeta de Drive a la derecha de la cabecera */
+    /* Botón destacado para la carpeta de Drive justo al lado del título */
     .boton-drive {
       display: inline-block;
-      padding: 12px 18px;
-      background-color: rgba(15, 23, 42, 0.55);
-      color: #ffffff;
+      padding: 9px 16px;
+      background-color: #ffffff;
+      color: #1e3a8a;
       text-decoration: none;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .boton-drive:hover {
-      background-color: rgba(15, 23, 42, 0.85);
-      border-color: #93c5fd;
+      background-color: #e0e7ff;
+      transform: translateY(-2px);
     }
 
     /* Coloca las tarjetas en una columna con separación fija entre ellas */
@@ -121,43 +122,18 @@
 <body>
   <div class="contenedor">
     <header>
-      <div>
+      <div class="fila-titulo">
         <h1>Mis trabajos de AWEB</h1>
-        <p>Juan Manuel Cano García - Portada de prácticas en GitHub Pages</p>
+        <!-- target="_blank" abre en pestaña nueva y rel evita que la otra página pueda controlar esta pestaña -->
+        <a class="boton-drive" href="https://drive.google.com/drive/folders/1eCr6JtseqxcLw25p8fBAzMcN4QWt0OYt?usp=sharing" target="_blank" rel="noopener noreferrer">
+          Carpeta de Google Drive
+        </a>
       </div>
-      <!-- target="_blank" abre en pestaña nueva y rel evita que la otra página pueda controlar esta pestaña -->
-      <a class="boton-drive" href="https://drive.google.com/drive/folders/1eCr6JtseqxcLw25p8fBAzMcN4QWt0OYt?usp=sharing" target="_blank" rel="noopener noreferrer">
-        Carpeta de Drive
-      </a>
+      <p>Juan Manuel Cano García - Portada de prácticas en GitHub Pages</p>
     </header>
 
     <ul class="lista-trabajos">
       <li>
         <!-- %20 sustituye los espacios en la ruta para que el enlace funcione bien en web -->
         <a class="tarjeta-enlace" href="ejercicio1-Texto%20y%20etiquetas%20CSS/index.html">
-          <span class="titulo-trabajo">Práctica 1 - Texto y etiquetas CSS</span>
-        </a>
-      </li>
-      <li>
-        <a class="tarjeta-enlace" href="ejercicio2-curriculum/index.html">
-          <span class="titulo-trabajo">Práctica 2 - Lista, div y class e id</span>
-        </a>
-      </li>
-      <li>
-        <!-- %2C representa la coma del nombre de la carpeta en la URL -->
-        <a class="tarjeta-enlace" href="ejercicio3-Enlaces%2C%20menu%20y%20clases%20CSS/principal.html">
-          <span class="titulo-trabajo">Práctica 3 - Enlaces, menu y clases CSS</span>
-        </a>
-      </li>
-
-      <!-- PLANTILLA PARA AÑADIR NUEVOS ENLACES (copia desde <li> hasta </li>, pégalo encima de este comentario y cambia la ruta y el título):
-      <li>
-        <a class="tarjeta-enlace" href="nombre-carpeta/index.html">
-          <span class="titulo-trabajo">Práctica X - Título del trabajo</span>
-        </a>
-      </li>
-      -->
-    </ul>
-  </div>
-</body>
-</html>
+          <span class="titulo-trabajo">
