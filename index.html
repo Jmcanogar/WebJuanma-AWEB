@@ -48,6 +48,26 @@
       font-size: 0.98rem;
     }
 
+    /* Botón para la carpeta de Drive separado de la lista de tareas */
+    .boton-drive {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background-color: rgba(15, 23, 42, 0.55);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .boton-drive:hover {
+      background-color: rgba(15, 23, 42, 0.85);
+      border-color: #93c5fd;
+    }
+
     /* Coloca las tarjetas en una columna con separación fija entre ellas */
     .lista-trabajos {
       list-style: none;
@@ -98,6 +118,10 @@
     <header>
       <h1>Mis trabajos de AWEB</h1>
       <p>Juan Manuel Cano García - Portada de prácticas en GitHub Pages</p>
+      <!-- target="_blank" abre en pestaña nueva y rel evita que la otra página pueda controlar esta pestaña -->
+      <a class="boton-drive" href="https://drive.google.com/drive/folders/1eCr6JtseqxcLw25p8fBAzMcN4QWt0OYt?usp=sharing" target="_blank" rel="noopener noreferrer">
+        Abrir carpeta de Google Drive
+      </a>
     </header>
 
     <ul class="lista-trabajos">
@@ -116,12 +140,6 @@
         <!-- %2C representa la coma del nombre de la carpeta en la URL -->
         <a class="tarjeta-enlace" href="ejercicio3-Enlaces%2C%20menu%20y%20clases%20CSS/principal.html">
           <span class="titulo-trabajo">Práctica 3 - Enlaces, menu y clases CSS</span>
-        </a>
-      </li>
-      <li>
-        <!-- target="_blank" abre en pestaña nueva y rel evita que la otra página pueda controlar esta pestaña -->
-        <a class="tarjeta-enlace" href="https://drive.google.com/drive/folders/1eCr6JtseqxcLw25p8fBAzMcN4QWt0OYt?usp=sharing" target="_blank" rel="noopener noreferrer">
-          <span class="titulo-trabajo">Carpeta de Google Drive</span>
         </a>
       </li>
 
