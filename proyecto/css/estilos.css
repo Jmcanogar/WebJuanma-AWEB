@@ -1,0 +1,204 @@
+/* Selector universal: quita los márgenes y rellenos que ponen los navegadores por defecto
+   y hace que los bordes y rellenos no aumenten el tamaño total de las cajas */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos generales del cuerpo de la página. Los paddings superior e inferior dejan hueco
+   para que la cabecera y el pie fijos no tapen el contenido */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    padding-top: 55px;
+    padding-bottom: 45px;
+}
+
+/* Cabecera clavada arriba de la ventana (position: fixed) y centrada con Flexbox.
+   z-index: 10 hace que quede por encima del resto de cajas al hacer scroll */
+.cabecera {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #333;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Tamaño del título de la cabecera */
+.cabecera h1 {
+    font-size: 18px;
+}
+
+/* Contenedor principal: usa display: flex para colocar el menú lateral y las cajas uno al lado del otro */
+.contenedor {
+    display: flex;
+    padding: 15px;
+    gap: 15px;
+}
+
+/* Estilos del menú lateral izquierdo con un ancho fijo de 200px */
+.menu {
+    width: 200px;
+    background-color: #444;
+    color: white;
+    padding: 15px;
+    border: 1px solid black;
+}
+
+.menu h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Quita los puntos negros por defecto de la lista del menú */
+.menu ul {
+    list-style: none;
+}
+
+/* Convierte cada enlace en un bloque para que ocupe todo el ancho y quita el subrayado */
+.menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 6px;
+}
+
+/* Efecto al pasar el ratón por encima del enlace: fondo amarillo, texto negro y esquinas redondeadas */
+.menu a:hover {
+    background-color: yellow;
+    color: black;
+    border-radius: 6px;
+}
+
+/* Contenedor de las tres cajas: flex: 1 hace que ocupe todo el ancho libre a la derecha del menú,
+   y display: flex coloca las tres cajas en fila */
+.cajas {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+}
+
+/* Cada una de las tres cajas: flex: 1 reparte el espacio por igual entre las tres.
+   flex-direction: column y space-between empujan el pie de cada caja hacia el fondo */
+.caja {
+    flex: 1;
+    background-color: white;
+    border: 2px solid #666;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Relleno interior para el texto de las cajas */
+.contenido {
+    padding: 15px;
+}
+
+.contenido h2 {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contenido p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Franja inferior de cada caja */
+.pie-caja {
+    background-color: #ccc;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 8px;
+    border-top: 2px solid #666;
+}
+
+/* Centra la imagen horizontalmente dentro de su caja */
+.caja-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Ajusta la imagen al ancho de la caja sin pasar de 250px y manteniendo su proporción (height: auto) */
+.caja-img img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+}
+
+/* Estilos de la tabla: border-collapse: collapse une los bordes de las celdas en una sola línea */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Borde y espacio interior para todas las celdas de la tabla */
+th, td {
+    border: 1px solid black;
+    padding: 5px;
+}
+
+/* Color de fondo oscuro para los encabezados de la tabla */
+th {
+    background-color: #444;
+    color: white;
+}
+
+/* Clase para resaltar la primera columna de la tabla en amarillo */
+.destacada {
+    background-color: yellow;
+    color: black;
+    font-weight: bold;
+}
+
+/* Clase para dar estilo a la última fila combinada con colspan */
+.fila-unida {
+    background-color: #e0e0e0;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Pie de página fijo abajo con un degradado lineal de izquierda a derecha (de gris oscuro a azul) */
+.pie {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to right, #333, #2980b9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 10;
+}
+
+/* Diseño adaptable (Responsive): cuando la pantalla mide 768px o menos (móviles y tablets),
+   cambia la dirección de las cajas a columna para apilar el menú y las tres cajas en vertical */
+@media (max-width: 768px) {
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .cajas {
+        flex-direction: column;
+    }
+}

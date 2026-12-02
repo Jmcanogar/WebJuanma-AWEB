@@ -1,0 +1,13 @@
+Promt 1:
+hola, estoy haciendo una pagina web en html y css sobre el carnaval de cadiz para clase y necesito que me vayas guiando para escribir el codigo yo, sin darme los archivos enteros hechos. ya tengo las carpetas (proyecto, css e img) y la estructura basica en index.html con header, aside, main y footer. ahora quiero empezar con el archivo estilos.css: como escribo las reglas para dejar la cabecera y el pie fijos (poniendo un degradado lineal en el pie) y colocar el menu a la izquierda con tres cajas en fila al lado usando flexbox? si me pones un ejemplo corto de esas propiedades me viene genial para ir montandolo.
+
+Promt 2:
+ya he metido esas reglas en mi estilos.css usando las clases que puse en el html y me ha cuadrado bien la cabecera, el degradado del pie y las tres cajas en fila (ademas les puse z-index para que el texto no pase por encima al bajar). ahora necesito montar lo de dentro: como hago para que los enlaces del menu tengan un efecto hover redondeado al pasar el raton, ajustar la foto del gran teatro falla para que no se salga de su caja ni se deforme, y dar estilo a la tabla de 5 columnas destacando la primera columna y combinando la ultima fila con colspan? ponme algun ejemplo corto de esas propiedades para ir escribiendolo yo
+
+Promt:3
+genial, ya tengo el efecto hover en el menu y la foto encajada en su caja. en la tabla al final le puse una clase a la primera columna y otra clase distinta a la celda con colspan="5" para controlar bien los colores por separado y me ha quedado cuadrado. ya solo me quedan dos cosas: como hago la media query al final del css para que en pantallas de movil (768px o menos) el menu y las tres cajas se pongan en una sola columna vertical? y cuando lo tenga todo montado, te puedo pasar mis archivos para que me pongas comentarios sencillos explicando que hace cada bloque, como nos pide el profe?
+
+Promt 4:
+ya tengo puesta la media query para el movil y tambien he montado la segunda pagina agrupaciones.html usando la misma hoja de estilos. te pego aqui mis tres archivos terminados para que me añadas comentarios sencillos explicando que hace cada etiqueta y cada regla importante sin cambiarme mi codigo:
+
+Enlace a la conversación: https://share.gemini.google/vFRQS3O5lDV5

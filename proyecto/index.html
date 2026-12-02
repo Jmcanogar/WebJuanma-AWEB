@@ -1,0 +1,115 @@
+<!-- Indica al navegador que este documento usa HTML5 -->
+<!DOCTYPE html>
+<!-- Etiqueta raíz de la página; lang="es" especifica que el idioma es español -->
+<html lang="es">
+<head>
+    <!-- Define la codificación de caracteres para que se vean bien las tildes y la ñ -->
+    <meta charset="UTF-8">
+    <!-- Ajusta el ancho de la web al tamaño de la pantalla del dispositivo (móvil, tablet, PC) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Carnaval de Cádiz</title>
+    <!-- Enlaza este HTML con su hoja de estilos CSS externa -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Cabecera superior de la página (se quedará fija arriba mediante CSS) -->
+    <header class="cabecera">
+        <!-- Título principal de la cabecera -->
+        <h1>Examen AW - Juan Manuel Cano García</h1>
+    </header>
+
+    <!-- Caja general que agrupa el menú lateral y el bloque principal para ponerlos en fila -->
+    <div class="contenedor">
+
+        <!-- Barra lateral izquierda para el menú de navegación -->
+        <aside class="menu">
+            <h3>ENLACES con hover</h3>
+            <!-- Zona de navegación con una lista desordenada de enlaces -->
+            <nav>
+                <ul>
+                    <!-- Enlaces externos (target="_blank" los abre en una pestaña nueva) -->
+                    <li><a href="https://www.cadizturismo.com/es/eventos/carnaval-de-cadiz" target="_blank">• Carnaval Cádiz</a></li>
+                    <li><a href="https://www.google.com" target="_blank">• Google</a></li>
+                    <li><a href="https://drive.google.com/drive/folders/1eCr6JtseqxcLw25p8fBAzMcN4QWt0OYt?usp=sharing" target="_blank">• Mi Google Drive</a></li>
+                    <!-- Enlace interno hacia la segunda página del proyecto -->
+                    <li><a href="agrupaciones.html">• Agrupaciones (2ª web)</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal de la web donde van las tres cajas en fila -->
+        <main class="cajas">
+
+            <!-- Primera caja: texto informativo -->
+            <section class="caja">
+                <div class="contenido">
+                    <h2>Caja Izquierda</h2>
+                    <p>El Carnaval de Cádiz tiene su origen en el siglo XVI, cuando Cádiz era un puerto muy importante y recibió costumbres de ciudades italianas como Venecia.</p>
+                    <p>De ahí nacieron las máscaras, las coplas con humor y las agrupaciones que cantan en el teatro y en la calle.</p>
+                </div>
+                <!-- Pie inferior de la primera caja -->
+                <div class="pie-caja">Pie de caja 1</div>
+            </section>
+
+            <!-- Segunda caja: imagen -->
+            <section class="caja">
+                <div class="contenido caja-img">
+                    <h2>Caja Centro</h2>
+                    <!-- Inserta la imagen desde la carpeta img; alt muestra un texto alternativo si falla la carga -->
+                    <img src="img/Gran_Teatro_Falla.jpg" alt="Gran Teatro Falla">
+                </div>
+                <div class="pie-caja">Gran Teatro Falla</div>
+            </section>
+
+            <!-- Tercera caja: tabla de horarios -->
+            <section class="caja">
+                <div class="contenido">
+                    <h2>Tablas</h2>
+                    <!-- Inicio de la tabla -->
+                    <table>
+                        <!-- Primera fila con las celdas de encabezado (th) -->
+                        <tr>
+                            <!-- La clase "destacada" resalta la primera columna en amarillo -->
+                            <th class="destacada">Lun</th>
+                            <th>Mar</th>
+                            <th>Mié</th>
+                            <th>Jue</th>
+                            <th>Vie</th>
+                        </tr>
+                        <!-- Segunda fila con celdas normales (td) -->
+                        <tr>
+                            <td class="destacada">Coros</td>
+                            <td>Comp.</td>
+                            <td>Chirig.</td>
+                            <td>Cuart.</td>
+                            <td>Final</td>
+                        </tr>
+                        <!-- Tercera fila -->
+                        <tr>
+                            <td class="destacada">20:00</td>
+                            <td>20:30</td>
+                            <td>20:30</td>
+                            <td>21:00</td>
+                            <td>22:00</td>
+                        </tr>
+                        <!-- Última fila: colspan="5" une las 5 columnas en una sola celda -->
+                        <tr>
+                            <td colspan="5" class="fila-unida">Pie de tabla combinado</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="pie-caja">Pie de caja 3</div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Pie de página inferior (se quedará fijo abajo con degradado mediante CSS) -->
+    <footer class="pie">
+        <p>AWEB JUANMA</p>
+    </footer>
+
+</body>
+</html>
