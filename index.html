@@ -29,6 +29,12 @@
     }
 
     header {
+      /* Coloca el bloque de textos a la izquierda y el botón de Drive a la derecha */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
       /* Degradado de color en diagonal entre dos tonos */
       background: linear-gradient(135deg, #1e293b, #1d4ed8);
       padding: 28px 32px;
@@ -48,11 +54,10 @@
       font-size: 0.98rem;
     }
 
-    /* Botón para la carpeta de Drive separado de la lista de tareas */
+    /* Botón para la carpeta de Drive a la derecha de la cabecera */
     .boton-drive {
       display: inline-block;
-      margin-top: 16px;
-      padding: 10px 16px;
+      padding: 12px 18px;
       background-color: rgba(15, 23, 42, 0.55);
       color: #ffffff;
       text-decoration: none;
@@ -116,11 +121,13 @@
 <body>
   <div class="contenedor">
     <header>
-      <h1>Mis trabajos de AWEB</h1>
-      <p>Juan Manuel Cano García - Portada de prácticas en GitHub Pages</p>
+      <div>
+        <h1>Mis trabajos de AWEB</h1>
+        <p>Juan Manuel Cano García - Portada de prácticas en GitHub Pages</p>
+      </div>
       <!-- target="_blank" abre en pestaña nueva y rel evita que la otra página pueda controlar esta pestaña -->
       <a class="boton-drive" href="https://drive.google.com/drive/folders/1eCr6JtseqxcLw25p8fBAzMcN4QWt0OYt?usp=sharing" target="_blank" rel="noopener noreferrer">
-        Abrir carpeta de Google Drive
+        Carpeta de Drive
       </a>
     </header>
 
