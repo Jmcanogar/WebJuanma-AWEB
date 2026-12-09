@@ -113,7 +113,7 @@ header p {
 }
 
 footer {
-  border-top: 1px solid #000000;
+  text-align: center;
   margin-top: 25px;
   padding-top: 10px;
   font-size: 13px;
