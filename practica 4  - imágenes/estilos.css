@@ -1,0 +1,93 @@
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12px;
+  font-weight: normal;
+  color: #000000;
+  background-color: #E9ECFC;
+  width: 800px;
+  /* Centra la página en la pantalla */
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: bold;
+  color: #CC0000;
+  text-align: center;
+}
+
+h2 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: #000099;
+  text-align: right;
+  /* Línea fina debajo del título */
+  border-bottom: 1px solid #000099;
+  /* Evita que las fotos flotadas se mezclen con el título */
+  clear: both;
+}
+
+ol {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  font-size: 14px;
+  font-weight: normal;
+  color: #000099;
+  background-color: #FFFF99;
+  /* Borde discontinuo */
+  border: 1px dashed #000000;
+  text-align: left;
+  width: 40%;
+  /* Espacio por fuera de la caja */
+  margin: 20px 0 20px 50px;
+  /* Espacio por dentro de la caja */
+  padding: 20px 50px;
+}
+
+.texto-justificado {
+  text-align: justify;
+}
+
+/* Mueve la foto a la derecha y hace que el texto la rodee */
+.img-derecha {
+  float: right;
+  margin: 0 0 10px 15px;
+}
+
+/* Mueve la foto a la izquierda y la baja debajo de la anterior */
+.img-izquierda {
+  float: left;
+  clear: both;
+  margin: 0 15px 10px 0;
+}
+
+/* Estilo del recuadro del precio */
+.presupuesto {
+  background-color: #FFFFFF;
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+  padding: 15px 0;
+}
+
+/* Color rojo solo para el número del precio */
+.precio {
+  color: #CC0000;
+}
+
+/* Centra las fotos dentro del div */
+.centrado {
+  text-align: center;
+}
+
+.galeria img {
+  margin: 0 5px;
+  vertical-align: middle;
+}
+
+/* Al pasar el ratón quita el subrayado y cambia el color */
+a:hover {
+  text-decoration: none;
+  color: #CC0000;
+}
