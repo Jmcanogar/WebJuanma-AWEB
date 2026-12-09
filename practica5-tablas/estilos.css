@@ -1,0 +1,47 @@
+/* Estilo para toda la tabla */
+table {
+    font-family: "Times New Roman", Times, serif; /* Tipo de letra Times */
+    font-size: 12px;                              /* Tamaño de la letra */
+    font-weight: normal;                          /* Letra normal, sin negrita */
+    color: black;                                 /* Letra de color negro */
+    margin: 0 auto;                               /* Centra la tabla en la página */
+    text-align: center;                           /* Centra el texto dentro de cada celda */
+    border: 1px solid black;                      /* Borde negro alrededor de la tabla */
+    border-collapse: collapse;                    /* Junta los bordes para que no salgan líneas dobles */
+}
+
+/* Estilo del título "Horario" */
+caption {
+    font-family: Arial, sans-serif;               /* Tipo de letra Arial */
+    font-size: 36px;                              /* Letra grande */
+    color: green;                                 /* Letra de color verde */
+    text-align: center;                           /* Texto centrado */
+    margin-bottom: 10px;                          /* Espacio debajo del título */
+}
+
+/* Estilo de los títulos de arriba (días y hora) */
+th {
+    background-color: #ffeb66;                    /* Fondo amarillo */
+    color: #997300;                               /* Letra amarillo oscuro */
+    font-weight: normal;                          /* Quita la negrita */
+    border: 1px solid #d4b830;                    /* Borde fino entre las celdas de título */
+    border-bottom: 2px solid #997300;             /* Línea debajo de los títulos */
+    padding: 8px 16px;                            /* Espacio por dentro de la celda */
+}
+
+/* Estilo de las celdas normales */
+td {
+    border: 1px solid #cccccc;                    /* Borde gris finito */
+    padding: 6px 14px;                            /* Espacio por dentro para que no quede pegado */
+}
+
+/* Clase para cambiar el color de fondo de algunas filas */
+.fila-fondo {
+    background-color: #d9e2f3;                    /* Fondo azul claro */
+}
+
+/* Clase para separar la columna de las horas sin cambiar el color ni poner negrita */
+.hora {
+    border-right: 2px solid #999999;              /* Línea más gruesa a la derecha para separarla de los días */
+    white-space: nowrap;                          /* Evita que la hora se parta en dos líneas */
+}
