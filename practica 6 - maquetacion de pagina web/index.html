@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Define la codificación de caracteres para admitir tildes y la ñ -->
+    <meta charset="UTF-8">
+    <!-- Ajusta el ancho de la página al dispositivo para un diseño adaptable -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi revista sobre Videojuegos</title>
+    <!-- Enlaza la hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Etiqueta semántica para la cabecera principal de la web -->
+    <header>
+        <h1>Mi revista sobre Videojuegos</h1>
+    </header>
+
+    <!-- Etiqueta semántica para la barra de navegación principal -->
+    <nav>
+        <!-- Lista no ordenada usada para agrupar los enlaces del menú -->
+        <ul>
+            <li><a href="#portada">Portada</a></li>
+            <li><a href="#indie">Estudios Indie</a></li>
+            <li><a href="#nube">Juego en la Nube</a></li>
+            <li><a href="#retro">Estilo Retro</a></li>
+        </ul>
+    </nav>
+
+    <!-- Etiqueta semántica que agrupa el bloque principal de contenidos (artículos) -->
+    <section id="portada">
+        <h1>Portada</h1>
+
+        <!-- Cada article representa una noticia o artículo independiente con su id de anclaje -->
+        <article id="indie">
+            <h2>Artículo primero: El auge de los estudios independientes</h2>
+            <!-- Párrafo con clase para aplicarle estilos estrictos mediante p.resumen -->
+            <p class="resumen">
+                Cada vez más equipos pequeños conquistan las listas de ventas apostando por
+                mecánicas originales, dirección artística cuidada y bandas sonoras memorables.
+                Plataformas digitales y ferias dedicadas al desarrollo indie han permitido que
+                títulos de bajo presupuesto compitan cara a cara con grandes producciones.
+            </p>
+        </article>
+
+        <article id="nube">
+            <h2>Artículo segundo: Juego cruzado y partidas en la nube</h2>
+            <p class="resumen">
+                El cross-play entre consolas y ordenador se ha convertido en el estándar para los
+                títulos multijugador actuales, permitiendo compartir progreso y partidas sin
+                importar la plataforma. Al mismo tiempo, las mejoras en el streaming de juegos
+                reducen la latencia y facilitan jugar desde casi cualquier pantalla.
+            </p>
+        </article>
+
+        <article id="retro">
+            <h2>Artículo tercero: Preservación y regreso del estilo retro</h2>
+            <p class="resumen">
+                Los remasters fieles a las entregas clásicas y los nuevos juegos con estética pixel
+                art de 16 bits viven un gran momento entre veteranos y nuevos jugadores. Museos
+                digitales y reediciones oficiales ayudan además a conservar la historia del medio
+                para que las obras antiguas sigan siendo jugables hoy.
+            </p>
+        </article>
+    </section>
+
+    <!-- Etiqueta semántica para contenido secundario o lateral (publicidad) -->
+    <aside>
+        <!-- Contenedor div identificado con id para cumplir la nomenclatura div#publicidad -->
+        <div id="publicidad">
+            <h2>Espacio reservado para publicidad</h2>
+            <h3>Anúnciate aquí</h3>
+            <p class="anuncio">
+                Da a conocer tu empresa o negocio en Internet anunciándote en este espacio.
+            </p>
+            <p class="contacto">
+                Interesados llamar al teléfono 648 392 175 o contactar en
+                <a href="mailto:jcangar0911@g.educaand.es">jcangar0911@g.educaand.es</a>
+            </p>
+        </div>
+    </aside>
+
+    <!-- Etiqueta semántica para el pie de página con créditos y contacto -->
+    <footer>
+        <p class="pie">Maquetación con HTML5 y CSS Grid - Revista Digital</p>
+        <p class="pie">Contacta con nosotros: <a href="mailto:jcangar0911@g.educaand.es">jcangar0911@g.educaand.es</a></p>
+    </footer>
+</body>
+</html>
