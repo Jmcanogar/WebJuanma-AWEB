@@ -1,5 +1,5 @@
 * {
-  /* Hace que el relleno y el borde no agranden el tamaño total de cada caja */
+  /* Evita que el relleno (padding) y el borde aumenten el ancho total de cada caja */
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -7,114 +7,161 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #000000;
-  padding: 20px;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 25px 15px;
 }
 
 .contenedor {
-  /* Centra el contenido y limita su ancho máximo */
-  max-width: 700px;
+  /* Limita el ancho máximo y centra el bloque en la pantalla */
+  max-width: 720px;
   margin: 0 auto;
 }
 
 header {
-  /* Pone el título a la izquierda y el enlace de Drive a la derecha */
+  /* Coloca el texto a la izquierda y el botón de Drive a la derecha */
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #000000;
-  padding-bottom: 15px;
-  margin-bottom: 20px;
+  /* Hace que el botón baje si la pantalla es estrecha */
+  flex-wrap: wrap;
+  gap: 15px;
+  background-color: #1e40af;
+  color: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 24px;
 }
 
 .insignia-curso {
-  /* Hace que la caja ocupe solo el ancho de su texto */
+  /* Hace que la etiqueta ocupe solo el ancho de su texto */
   display: inline-block;
   font-size: 12px;
-  border: 1px solid #000000;
-  padding: 2px 6px;
-  margin-bottom: 5px;
+  font-weight: bold;
+  background-color: #1e3a8a;
+  color: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 6px;
 }
 
 header h1 {
   font-size: 24px;
+  margin-bottom: 4px;
 }
 
 header p {
   font-size: 14px;
+  color: #e0e7ff;
 }
 
 .boton-drive {
-  border: 1px solid #000000;
-  padding: 8px 12px;
+  background-color: #ffffff;
+  color: #1e40af;
   text-decoration: none;
-  color: #000000;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 8px;
 }
 
 .boton-drive:hover {
-  background-color: #eeeeee;
+  background-color: #dbeafe;
 }
 
 .titulo-seccion {
-  font-size: 16px;
-  margin-top: 15px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #475569;
+  margin-top: 10px;
   margin-bottom: 10px;
 }
 
 .lista-trabajos {
-  /* Quita los puntos por defecto de la lista */
+  /* Quita los puntos negros por defecto de la lista */
   list-style: none;
+  margin-bottom: 20px;
 }
 
 .lista-trabajos li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .tarjeta-enlace {
-  /* Alinea los textos y la flecha en una fila */
+  /* Reparte el bloque izquierdo y el derecho en una fila */
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid #000000;
-  padding: 10px;
+  background-color: #ffffff;
+  color: #0f172a;
   text-decoration: none;
-  color: #000000;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
 }
 
 .tarjeta-enlace:hover {
-  background-color: #eeeeee;
+  border-color: #2563eb;
+  background-color: #eff6ff;
 }
 
 .lado-izquierdo,
 .lado-derecho {
-  /* Coloca los elementos internos uno al lado del otro */
+  /* Alinea en horizontal los elementos de cada lado */
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .numero-practica {
+  background-color: #dbeafe;
+  color: #1e40af;
   font-weight: bold;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 6px;
 }
 
 .titulo-trabajo {
+  font-weight: bold;
   font-size: 15px;
 }
 
 .etiqueta-tema {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
   font-size: 12px;
-  border: 1px solid #666666;
-  padding: 2px 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 
 .flecha {
+  color: #2563eb;
   font-weight: bold;
+}
+
+/* Destaca un poco más la tarjeta del examen/proyecto */
+.tarjeta-examen {
+  border-color: #f59e0b;
+}
+
+.tarjeta-examen .numero-practica {
+  background-color: #fef3c7;
+  color: #b45309;
 }
 
 footer {
   text-align: center;
+  color: #64748b;
+  font-size: 13px;
   margin-top: 25px;
   padding-top: 10px;
-  font-size: 13px;
+}
+
+/* Oculta la etiqueta del tema en pantallas pequeñas para que no se amontone */
+@media (max-width: 600px) {
+  .etiqueta-tema {
+    display: none;
+  }
 }
