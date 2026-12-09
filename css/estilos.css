@@ -1,5 +1,5 @@
 * {
-  /* Hace que el relleno (padding) y el borde no aumenten el tamaño total de las cajas */
+  /* Hace que el relleno y el borde no agranden el tamaño total de cada caja */
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -7,167 +7,114 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #0f172a;
-  color: #e2e8f0;
-  padding: 30px 20px;
+  background-color: #ffffff;
+  color: #000000;
+  padding: 20px;
 }
 
 .contenedor {
-  /* Limita el ancho máximo de la página y la centra en pantallas grandes */
-  max-width: 750px;
+  /* Centra el contenido y limita su ancho máximo */
+  max-width: 700px;
   margin: 0 auto;
 }
 
 header {
-  /* Coloca el texto a la izquierda y el botón a la derecha en la misma fila */
+  /* Pone el título a la izquierda y el enlace de Drive a la derecha */
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* Permite que el botón baje debajo del texto si la pantalla es muy estrecha */
-  flex-wrap: wrap;
-  gap: 15px;
-  background-color: #1d4ed8;
-  padding: 25px;
-  border-radius: 10px;
-  margin-bottom: 30px;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .insignia-curso {
-  /* Hace que la caja se ajuste solo al ancho del texto que tiene dentro */
+  /* Hace que la caja ocupe solo el ancho de su texto */
   display: inline-block;
-  background-color: #1e3a8a;
-  color: #bfdbfe;
-  font-size: 0.8rem;
-  font-weight: bold;
-  padding: 4px 10px;
-  border-radius: 12px;
-  margin-bottom: 8px;
-}
-
-header h1 {
-  font-size: 1.8rem;
-  color: #ffffff;
+  font-size: 12px;
+  border: 1px solid #000000;
+  padding: 2px 6px;
   margin-bottom: 5px;
 }
 
+header h1 {
+  font-size: 24px;
+}
+
 header p {
-  color: #dbeafe;
-  font-size: 0.95rem;
+  font-size: 14px;
 }
 
 .boton-drive {
-  display: inline-block;
-  padding: 12px 18px;
-  background-color: #ffffff;
-  color: #1e3a8a;
-  /* Quita el subrayado típico de los enlaces */
+  border: 1px solid #000000;
+  padding: 8px 12px;
   text-decoration: none;
-  font-weight: bold;
-  border-radius: 8px;
+  color: #000000;
 }
 
 .boton-drive:hover {
-  background-color: #dbeafe;
+  background-color: #eeeeee;
 }
 
 .titulo-seccion {
-  font-size: 0.9rem;
-  /* Convierte todo el texto a mayúsculas */
-  text-transform: uppercase;
-  color: #94a3b8;
-  margin-bottom: 12px;
-}
-
-.lista-trabajos {
-  /* Quita los puntos negros de la lista */
-  list-style: none;
-  margin-bottom: 25px;
-}
-
-.lista-trabajos li {
+  font-size: 16px;
+  margin-top: 15px;
   margin-bottom: 10px;
 }
 
+.lista-trabajos {
+  /* Quita los puntos por defecto de la lista */
+  list-style: none;
+}
+
+.lista-trabajos li {
+  margin-bottom: 8px;
+}
+
 .tarjeta-enlace {
-  /* Coloca el bloque izquierdo (número y título) y el derecho (etiqueta y flecha) en los extremos */
+  /* Alinea los textos y la flecha en una fila */
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border: 1px solid #000000;
+  padding: 10px;
   text-decoration: none;
-  background-color: #1e293b;
-  color: #f8fafc;
-  padding: 15px 18px;
-  border-radius: 8px;
-  border: 1px solid #334155;
+  color: #000000;
 }
 
 .tarjeta-enlace:hover {
-  border-color: #60a5fa;
-  background-color: #263348;
+  background-color: #eeeeee;
 }
 
 .lado-izquierdo,
 .lado-derecho {
-  /* Alinea en horizontal los elementos internos (número con título, etiqueta con flecha) */
+  /* Coloca los elementos internos uno al lado del otro */
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .numero-practica {
-  background-color: #1e3a8a;
-  color: #93c5fd;
   font-weight: bold;
-  font-size: 0.85rem;
-  padding: 5px 8px;
-  border-radius: 6px;
 }
 
 .titulo-trabajo {
-  font-weight: bold;
-  font-size: 1rem;
+  font-size: 15px;
 }
 
 .etiqueta-tema {
-  font-size: 0.8rem;
-  color: #93c5fd;
-  background-color: #0f172a;
-  padding: 4px 8px;
-  border-radius: 5px;
+  font-size: 12px;
+  border: 1px solid #666666;
+  padding: 2px 6px;
 }
 
 .flecha {
-  color: #94a3b8;
   font-weight: bold;
 }
 
-/* Estilo distinto para destacar el bloque del examen */
-.tarjeta-examen {
-  border-color: #d97706;
-}
-
-.tarjeta-examen .numero-practica {
-  background-color: #78350f;
-  color: #fcd34d;
-}
-
-.tarjeta-examen .etiqueta-tema {
-  color: #fcd34d;
-}
-
 footer {
-  text-align: center;
-  color: #64748b;
-  font-size: 0.85rem;
-  margin-top: 30px;
-  padding-top: 15px;
-  border-top: 1px solid #1e293b;
-}
-
-/* Regla que se activa solo cuando la pantalla mide 600px o menos (móviles) */
-@media (max-width: 600px) {
-  .etiqueta-tema {
-    /* Oculta la etiqueta del tema en móviles para que no ocupe demasiado espacio */
-    display: none;
-  }
+  border-top: 1px solid #000000;
+  margin-top: 25px;
+  padding-top: 10px;
+  font-size: 13px;
 }
