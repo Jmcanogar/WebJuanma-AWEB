@@ -3,69 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Formulario de alta</title>
-  <meta name="description" content="Formulario básico de alta con validación HTML5.">
+  <title>Formulario básico</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header>
-    <h1>Formulario de alta</h1>
-  </header>
-
   <main>
-    <form id="alta" action="procesar.php" method="post">
-      <fieldset>
-        <legend>Datos personales</legend>
+    <h1>Formulario básico</h1>
 
-        <div class="campo">
-          <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" required>
-        </div>
-
-        <div class="campo">
-          <label for="email">Correo electrónico</label>
-          <input type="email" id="email" name="email" placeholder="nombre@ejemplo.es" required>
-        </div>
-
-        <div class="campo">
-          <label for="clave">Contraseña</label>
-          <input type="password" id="clave" name="clave" minlength="8" required>
-        </div>
-
-        <div class="campo">
-          <label for="comentarios">Comentarios</label>
-          <textarea id="comentarios" name="comentarios" rows="5" cols="40"></textarea>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Estudios</legend>
-        <label><input type="checkbox" name="estudios" value="eso"> ESO</label>
-        <label><input type="checkbox" name="estudios" value="bach"> Bachillerato</label>
-        <label><input type="checkbox" name="estudios" value="fp" checked> Ciclos formativos</label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Contacto preferido</legend>
-        <label><input type="radio" name="contacto" value="correo" checked> Correo</label>
-        <label><input type="radio" name="contacto" value="telefono"> Teléfono</label>
-      </fieldset>
+    <form action="procesar.php" method="post">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required>
+      </div>
 
       <div class="campo">
-        <label for="curso">Curso</label>
-        <select id="curso" name="curso">
-          <option value="1smr" selected>1.º SMR</option>
-          <option value="2smr">2.º SMR</option>
-        </select>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4"></textarea>
       </div>
 
       <button type="submit">Enviar</button>
-      <button type="reset">Borrar</button>
     </form>
   </main>
-
-  <footer>
-    <p>&copy; 2026 Mi sitio</p>
-  </footer>
 </body>
 </html>
