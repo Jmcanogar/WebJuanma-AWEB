@@ -10,7 +10,8 @@ body {
 }
 
 /* cabecera: negra con una raya naranja debajo */
-header { padding: .75rem; background: #000; border-bottom: 5px solid #ff6a00; }
+header { padding: .75rem; background: #000; border-bottom: 4px solid #ff6a00; }
+
 h1 {
   margin: 0;
   text-align: center;
@@ -18,16 +19,32 @@ h1 {
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-footer { text-align: center; padding: 1rem; border-top: 3px solid #ff6a00; }   /* raya naranja arriba */
 
-main { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }  /* auto en los lados: centra */
+footer { text-align: center; padding: 1rem; border-top: 4px solid #ff6a00; }
 
-section { margin-bottom: 2rem; }
+main { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }   /* auto en los lados: centra */
 
-audio { width: 100%; }
+/* cada sección es un panel gris oscuro con una barra naranja a la izquierda */
+section {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: #161616;
+  border: 1px solid #333;
+  border-left: 4px solid #ff6a00;
+}
+
+h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.3rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* vídeo, carrusel y presentación comparten el mismo marco fino */
+iframe, .presentacion, .ficha img { border: 2px solid #fff; }
 
 /* vídeo: ocupa todo el ancho y mantiene la proporción 16:9 */
-iframe { width: 100%; aspect-ratio: 16 / 9; border: 3px solid #fff; }
+iframe { display: block; width: 100%; aspect-ratio: 16 / 9; }
 
 /* ---- Presentación de imágenes ---- */
 
@@ -36,7 +53,6 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 3px solid #fff; }
   position: relative;        /* sirve de referencia para las imágenes absolute */
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 3px solid #fff;
   overflow: hidden;          /* recorta lo que se salga de la caja */
 }
 
@@ -72,120 +88,66 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 3px solid #fff; }
   .presentacion img:first-child { opacity: 1; }
 }
 
-/* ---- Carrusel de bankai (decoración Bleach: negro, blanco y naranja Ichigo) ---- */
+/* ---- Carrusel de bankai ---- */
 
-/* títulos de sección: mayúsculas con una raya naranja debajo */
-h2 {
-  font-family: Impact, "Arial Narrow", sans-serif;   /* letra gruesa y estrecha, estilo manga */
-  font-size: 2rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  display: inline-block;
-  padding-bottom: .2rem;
-  border-bottom: 6px solid #ff6a00;
-}
-
-.carrusel {
-  position: relative;        /* referencia para las flechas y el kanji de fondo */
-  overflow: hidden;          /* recorta el kanji gigante para que no se salga */
-  background: #0b0b0b;       /* fondo negro */
-  color: #fff;
-  border: 3px solid #fff;
-  box-shadow: 8px 8px 0 #ff6a00;   /* sombra dura naranja, sin difuminar, como en el manga */
-  padding: 1rem;
-}
-
-/* ::before = elemento decorativo creado con CSS: "卍解" (bankai) enorme y casi transparente de fondo */
-.carrusel::before {
-  content: "卍解";
-  position: absolute;
-  right: -1rem;
-  bottom: -2rem;
-  font-size: 12rem;
-  line-height: 1;
-  color: #fff;
-  opacity: .06;              /* casi invisible: solo se nota como marca de agua */
-  pointer-events: none;      /* no estorba al hacer clic */
-}
-
-/* los hijos se colocan por encima del kanji */
-.ficha, .puntos { position: relative; }
-
-.ficha { margin-bottom: 1.5rem; }
+.carrusel { position: relative; }   /* referencia para colocar las flechas encima de la imagen */
 
 /* las cuatro imágenes miden lo mismo (16:9); cover rellena el cuadro recortando lo que sobre */
 .ficha img {
+  display: block;
   width: 100%;
   height: auto;              /* anula el height="540" del HTML: la altura sale del aspect-ratio */
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border: 3px solid #fff;
-  display: block;
 }
 
-/* nombre del personaje: cartel naranja con el borde derecho inclinado (clip-path) */
+/* nombre del personaje en naranja y el del bankai debajo */
 .ficha h3 {
-  display: inline-block;
-  margin: -1rem 0 0;         /* sube para solaparse con la imagen */
-  position: relative;
-  padding: .3rem 2.5rem .3rem 1rem;
-  background: #ff6a00;
-  color: #000;
-  font-family: Impact, "Arial Narrow", sans-serif;
-  font-size: 1.4rem;
+  margin: .75rem 0 0;
+  color: #ff6a00;
+  font-size: 1.2rem;
   letter-spacing: .08em;
   text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 1.2rem) 100%, 0 100%);
 }
+.ficha p { margin: 0; }
 
-/* nombre del bankai */
-.ficha p {
-  margin: .5rem 0 0;
-  font-weight: bold;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  border-left: 5px solid #ff6a00;
-  padding-left: .75rem;
-}
-
-/* con JavaScript (.js), solo se ve la ficha con la clase "activa" */
+/* sin JavaScript se ven todas seguidas; con JavaScript (.js) solo la que tiene la clase "activa" */
+.ficha { margin-bottom: 1.5rem; }
 .carrusel.js .ficha { display: none; margin-bottom: 0; }
 .carrusel.js .ficha.activa { display: block; }
 
-/* flechas: encima de la imagen, a izquierda y derecha */
+/* flechas: cuadradas, encima de la imagen, a izquierda y derecha */
 .flecha {
   position: absolute;
   top: 28%;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   background: #000;
   color: #fff;
-  border: 3px solid #fff;
-  border-radius: 0;          /* esquinas rectas, más angulosas */
-  transform: skew(-10deg);   /* inclinadas, como los cortes de espada */
-  font-size: 1.6rem;
+  border: 2px solid #fff;
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
   transition: background-color .2s, color .2s;
 }
-.anterior { left: 1.5rem; }
-.siguiente { right: 1.5rem; }
+.anterior { left: .5rem; }
+.siguiente { right: .5rem; }
 
-/* puntos de navegación, centrados debajo (rombos en vez de círculos) */
-.puntos { display: flex; justify-content: center; gap: .75rem; margin-top: 1rem; }
+/* puntos de navegación, centrados debajo */
+.puntos { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; }
 .puntos button {
-  width: .9rem;
-  height: .9rem;
+  width: .8rem;
+  height: .8rem;
   padding: 0;
-  background: #000;
+  background: transparent;
   border: 2px solid #fff;
-  transform: rotate(45deg);  /* cuadrado girado = rombo */
+  border-radius: 50%;
   cursor: pointer;
 }
 .puntos button.activo { background: #ff6a00; border-color: #ff6a00; }   /* el punto de la ficha visible va naranja */
 
 /* hover: al pasar el cursor, flechas y puntos se vuelven naranjas */
-.flecha:hover, .puntos button:hover { background: #ff6a00; color: #000; }
+.flecha:hover, .puntos button:hover { background: #ff6a00; border-color: #ff6a00; color: #000; }
 
 /* foco visible al navegar con teclado */
 .flecha:focus-visible, .puntos button:focus-visible { outline: 3px solid #ff6a00; outline-offset: 3px; }
