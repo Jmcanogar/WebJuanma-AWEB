@@ -3,32 +3,38 @@
 body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
   line-height: 1.5;
-  color: #222;
 }
 
-main { max-width: 500px; margin: 2rem auto; padding: 1rem; }
+header { padding: .75rem; border-bottom: 1px solid #000; }
+h1 { margin: 0; font-size: 2rem; text-align: center; }
+footer { text-align: center; padding: 1rem; }
 
-h1 { color: #0d47a1; }
+#alta {
+  max-width: 600px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid #000;
+}
 
-.campo { margin-bottom: 1rem; }
+fieldset { border: 1px dotted #000; margin: 1rem 0; }
+fieldset label { margin-right: 1rem; }
 
-label { display: block; font-weight: bold; margin-bottom: .25rem; }
-
-input, textarea {
-  width: 100%;
-  padding: .5rem;
-  border: 1px solid #708090;
+.campo { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .75rem 0; }
+.campo label { flex: 0 0 9rem; font-weight: bold; }
+.campo input, .campo select, .campo textarea {
+  flex: 1 1 14rem;
+  padding: .4rem;
+  border: 1px solid #000;
   font: inherit;
 }
 
 button {
   padding: .6rem 1.2rem;
-  background: #0d47a1;
-  color: #fff;
-  border: 0;
-  border-radius: 6px;
+  border: 1px solid #000;
   font-weight: bold;
   cursor: pointer;
 }
-button:hover { background: #2196f3; }
+
+:is(input, select, textarea):focus-visible { outline: 3px solid #000; }
