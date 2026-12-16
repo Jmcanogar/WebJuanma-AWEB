@@ -64,3 +64,64 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
   .presentacion img { animation: none; }
   .presentacion img:first-child { opacity: 1; }
 }
+
+/* ---- Carrusel de bankai ---- */
+
+.carrusel {
+  position: relative;        /* referencia para colocar las flechas encima */
+  border: 1px solid #000;
+  padding: 1rem;
+}
+
+.ficha { margin-bottom: 1.5rem; }
+.ficha h3 { margin: .75rem 0 0; }
+.ficha p { margin: 0; }
+
+/* contain: la imagen se ve entera, sin recortar; el fondo gris rellena los huecos */
+.ficha img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #eee;
+  border: 1px solid #000;
+}
+
+/* con JavaScript (.js), solo se ve la ficha con la clase "activa" */
+.carrusel.js .ficha { display: none; margin-bottom: 0; }
+.carrusel.js .ficha.activa { display: block; }
+
+/* flechas: encima de la imagen, a izquierda y derecha */
+.flecha {
+  position: absolute;
+  top: 35%;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.anterior { left: 1.5rem; }
+.siguiente { right: 1.5rem; }
+
+/* puntos de navegación, centrados debajo */
+.puntos { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
+.puntos button {
+  width: .9rem;
+  height: .9rem;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.puntos button.activo { background: #000; }   /* el punto de la ficha visible va relleno */
+
+/* hover: al pasar el cursor, flechas y puntos invierten colores */
+.flecha:hover, .puntos button:hover { background: #000; color: #fff; }
+
+/* foco visible al navegar con teclado */
+.flecha:focus-visible, .puntos button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
