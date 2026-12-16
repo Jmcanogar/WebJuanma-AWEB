@@ -3,15 +3,22 @@
 
 body {
   margin: 0;                 /* quita el margen por defecto del navegador */
-  background: #fff;
-  color: #000;
+  background: #0b0b0b;       /* fondo negro (tema Bleach) */
+  color: #fff;
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
   line-height: 1.5;          /* interlineado */
 }
 
-header { padding: .75rem; border-bottom: 1px solid #000; }
-h1 { margin: 0; text-align: center; }
-footer { text-align: center; padding: 1rem; }
+/* cabecera: negra con una raya naranja debajo */
+header { padding: .75rem; background: #000; border-bottom: 5px solid #ff6a00; }
+h1 {
+  margin: 0;
+  text-align: center;
+  font-family: Impact, "Arial Narrow", sans-serif;   /* letra gruesa y estrecha, estilo manga */
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+footer { text-align: center; padding: 1rem; border-top: 3px solid #ff6a00; }   /* raya naranja arriba */
 
 main { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }  /* auto en los lados: centra */
 
@@ -20,7 +27,7 @@ section { margin-bottom: 2rem; }
 audio { width: 100%; }
 
 /* vídeo: ocupa todo el ancho y mantiene la proporción 16:9 */
-iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 3px solid #fff; }
 
 /* ---- Presentación de imágenes ---- */
 
@@ -29,7 +36,7 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
   position: relative;        /* sirve de referencia para las imágenes absolute */
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 1px solid #000;
+  border: 3px solid #fff;
   overflow: hidden;          /* recorta lo que se salga de la caja */
 }
 
@@ -67,8 +74,8 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
 
 /* ---- Carrusel de bankai (decoración Bleach: negro, blanco y naranja Ichigo) ---- */
 
-/* título de la sección: mayúsculas con una raya naranja inclinada debajo */
-.bankai h2 {
+/* títulos de sección: mayúsculas con una raya naranja debajo */
+h2 {
   font-family: Impact, "Arial Narrow", sans-serif;   /* letra gruesa y estrecha, estilo manga */
   font-size: 2rem;
   letter-spacing: .15em;
