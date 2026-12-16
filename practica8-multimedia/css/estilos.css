@@ -1,0 +1,23 @@
+/* border-box: el ancho incluye el relleno y el borde */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;                 /* quita el margen por defecto del navegador */
+  background: #fff;
+  color: #000;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;          /* interlineado */
+}
+
+header { padding: .75rem; border-bottom: 1px solid #000; }
+h1 { margin: 0; text-align: center; }
+footer { text-align: center; padding: 1rem; }
+
+main { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }  /* auto en los lados: centra */
+
+section { margin-bottom: 2rem; }
+
+/* vídeo y canvas: nunca más anchos que su contenedor (se adaptan al móvil) */
+video, canvas { max-width: 100%; height: auto; border: 1px solid #000; }
+
+audio { width: 100%; }
