@@ -4,7 +4,7 @@
   <meta charset="utf-8"> <!-- UTF-8: tildes y ñ correctas -->
   <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- adapta la página al móvil -->
   <title>Página multimedia</title>
-  <link rel="stylesheet" href="css/estilos.css"> <!-- hoja de estilos externa -->
+  <link rel="stylesheet" href="css/estilos.css?v=4"> <!-- hoja de estilos externa -->
 </head>
 <body>
   <header>
@@ -23,7 +23,7 @@
               allowfullscreen loading="lazy"></iframe>
     </section>
 
-    <section>
+    <section class="bankai">
       <h2>Bankai</h2>
       <!-- Carrusel: se ve un personaje cada vez y se cambia con las flechas, los puntos o el teclado.
            Si JavaScript no funciona, se muestran todos seguidos -->
@@ -31,25 +31,25 @@
 
         <!-- article: cada ficha es un contenido independiente (personaje + bankai) -->
         <article class="ficha">
-          <img src="img/rukia.jpg" alt="Rukia Kuchiki con el kimono blanco y las cintas de hielo de su bankai" width="960" height="540">
+          <img src="img/rukia.jpg?v=4" alt="Rukia Kuchiki con el kimono blanco y las cintas de hielo de su bankai" width="960" height="540">
           <h3>Rukia Kuchiki</h3>
           <p>Bankai: Hakka no Togame</p>
         </article>
 
         <article class="ficha">
-          <img src="img/yamamoto.jpg" alt="Genryusai Yamamoto con su espada en llamas diciendo Bankai" width="960" height="540">
+          <img src="img/yamamoto.jpg?v=4" alt="Genryusai Yamamoto con su espada en llamas diciendo Bankai" width="960" height="540">
           <h3>Genryūsai Yamamoto</h3>
           <p>Bankai: Zanka no Tachi</p>
         </article>
 
         <article class="ficha">
-          <img src="img/gin.jpg" alt="Gin Ichimaru con el haori blanco y su espada" width="960" height="540">
+          <img src="img/gin.jpg?v=4" alt="Gin Ichimaru con el haori blanco y su espada" width="960" height="540">
           <h3>Gin Ichimaru</h3>
           <p>Bankai: Kamishini no Yari</p>
         </article>
 
         <article class="ficha">
-          <img src="img/kyoraku.jpg" alt="Shunsui Kyoraku con sus dos espadas sobre un pino dorado" width="960" height="540">
+          <img src="img/kyoraku.jpg?v=4" alt="Shunsui Kyoraku con sus dos espadas sobre un pino dorado" width="960" height="540">
           <h3>Shunsui Kyōraku</h3>
           <p>Bankai: Katen Kyōkotsu: Karamatsu Shinjū</p>
         </article>
@@ -77,6 +77,6 @@
     <p>&copy; 2026 Mi sitio</p> <!-- &copy; es el símbolo © -->
   </footer>
 
-  <script src="js/carrusel.js"></script> <!-- el JavaScript va al final, cuando ya existe el HTML -->
+  <script src="js/carrusel.js?v=4"></script> <!-- el JavaScript va al final, cuando ya existe el HTML -->
 </body>
 </html>
