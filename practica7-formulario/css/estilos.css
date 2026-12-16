@@ -1,38 +1,41 @@
+/* border-box: el ancho incluye el relleno y el borde, así las cajas no se salen */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  margin: 0;
+  margin: 0;                 /* quita el margen por defecto del navegador */
   background: #fff;
   color: #000;
-  accent-color: #000;
+  accent-color: #000;        /* casillas y radios en negro (por defecto son azules) */
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1rem;           /* rem: tamaño relativo al de la raíz */
+  line-height: 1.5;          /* interlineado */
 }
 
 header { padding: .75rem; border-bottom: 1px solid #000; }
 h1 { margin: 0; font-size: 2rem; text-align: center; }
 footer { text-align: center; padding: 1rem; }
 
+/* # = selector de id: el formulario */
 #alta {
-  max-width: 600px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  max-width: 600px;          /* nunca más ancho de 600 px */
+  margin: 1.5rem auto;       /* auto en los lados: lo centra */
+  padding: 1rem;             /* espacio entre el borde y el contenido */
   border: 1px solid #000;
 }
 
 fieldset { border: 1px dotted #000; margin: 1rem 0; }
-fieldset label { margin-right: 1rem; }
+fieldset label { margin-right: 1rem; }   /* separa las casillas entre sí */
 
+/* flex: etiqueta y campo en la misma fila; wrap: en pantallas estrechas pasan a otra línea */
 .campo { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .75rem 0; }
-.campo label { flex: 0 0 9rem; font-weight: bold; }
+.campo label { flex: 0 0 9rem; font-weight: bold; }   /* ancho fijo de 9rem para alinear las etiquetas */
 .campo input, .campo select, .campo textarea {
-  flex: 1 1 14rem;
+  flex: 1 1 14rem;           /* el campo ocupa el espacio libre (mínimo 14rem) */
   padding: .4rem;
   border: 1px solid #000;
   background: #fff;
   color: #000;
-  font: inherit;
+  font: inherit;             /* usa la misma letra que el resto de la página */
 }
 
 button {
@@ -41,7 +44,8 @@ button {
   padding: .6rem 1.2rem;
   border: 1px solid #000;
   font-weight: bold;
-  cursor: pointer;
+  cursor: pointer;           /* cursor de mano al pasar por encima */
 }
 
+/* contorno visible al seleccionar un campo con el teclado (accesibilidad) */
 :is(input, select, textarea):focus-visible { outline: 3px solid #000; }

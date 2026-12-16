@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es"> <!-- lang: idioma de la página (lectores de pantalla y buscadores) -->
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Formulario de alta</title>
-  <meta name="description" content="Formulario básico de alta con validación HTML5.">
-  <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="utf-8"> <!-- UTF-8: para que se vean bien tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- adapta la página al móvil -->
+  <title>Formulario de alta</title> <!-- texto de la pestaña del navegador -->
+  <link rel="stylesheet" href="css/estilos.css"> <!-- enlaza la hoja de estilos externa -->
 </head>
 <body>
   <header>
@@ -13,33 +12,42 @@
   </header>
 
   <main>
+    <!-- action: archivo del servidor que recibe los datos; method="post": los datos van ocultos, no en la URL -->
     <form id="alta" action="procesar.php" method="post">
+
+      <!-- fieldset agrupa campos relacionados; legend es su título -->
       <fieldset>
         <legend>Datos personales</legend>
 
         <div class="campo">
+          <!-- for del label = id del campo: al pulsar el texto se activa el campo -->
           <label for="nombre">Nombre</label>
+          <!-- name: nombre con el que viaja el dato al servidor; required: obligatorio -->
           <input type="text" id="nombre" name="nombre" required>
         </div>
 
         <div class="campo">
           <label for="email">Correo electrónico</label>
+          <!-- type="email" comprueba el formato; placeholder: texto de ayuda que desaparece al escribir -->
           <input type="email" id="email" name="email" placeholder="nombre@ejemplo.es" required>
         </div>
 
         <div class="campo">
           <label for="clave">Contraseña</label>
+          <!-- type="password" oculta lo escrito; minlength: mínimo de caracteres -->
           <input type="password" id="clave" name="clave" minlength="8" required>
         </div>
 
         <div class="campo">
           <label for="comentarios">Comentarios</label>
+          <!-- textarea: texto de varias líneas; rows: líneas visibles -->
           <textarea id="comentarios" name="comentarios" rows="5" cols="40"></textarea>
         </div>
       </fieldset>
 
       <fieldset>
         <legend>Estudios</legend>
+        <!-- checkbox: se pueden marcar varias; checked: viene marcada por defecto -->
         <label><input type="checkbox" name="estudios" value="eso"> ESO</label>
         <label><input type="checkbox" name="estudios" value="bach"> Bachillerato</label>
         <label><input type="checkbox" name="estudios" value="fp" checked> Ciclos formativos</label>
@@ -47,25 +55,27 @@
 
       <fieldset>
         <legend>Contacto preferido</legend>
+        <!-- radio: solo una opción; las del mismo grupo comparten name -->
         <label><input type="radio" name="contacto" value="correo" checked> Correo</label>
         <label><input type="radio" name="contacto" value="telefono"> Teléfono</label>
       </fieldset>
 
       <div class="campo">
         <label for="curso">Curso</label>
+        <!-- select: lista desplegable; selected: opción por defecto -->
         <select id="curso" name="curso">
           <option value="1smr" selected>1.º SMR</option>
           <option value="2smr">2.º SMR</option>
         </select>
       </div>
 
-      <button type="submit">Enviar</button>
-      <button type="reset">Borrar</button>
+      <button type="submit">Enviar</button> <!-- envía el formulario -->
+      <button type="reset">Borrar</button> <!-- vacía los campos -->
     </form>
   </main>
 
   <footer>
-    <p>&copy; 2026 Mi sitio</p>
+    <p>&copy; 2026 Mi sitio</p> <!-- &copy; es el símbolo © -->
   </footer>
 </body>
 </html>
