@@ -1,0 +1,61 @@
+:root {
+  --azul: #0d47a1;
+  --azul-claro: #2196f3;
+  --fondo: #f4f4f4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #222;
+  background-color: #fff;
+}
+
+header {
+  background: var(--azul);
+  color: #fff;
+  padding: .75rem;
+  border-bottom: 3px solid var(--azul-claro);
+}
+
+h1 { margin: 0; font-size: 2rem; text-align: center; }
+
+footer { text-align: center; padding: 1rem; }
+
+#alta {
+  max-width: 600px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  background: var(--fondo);
+  border: 2px solid #708090;
+}
+
+fieldset { border: 1px dotted #888; margin: 1rem 0; }
+fieldset label { margin-right: 1rem; }
+
+.campo { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .75rem 0; }
+.campo label { flex: 0 0 9rem; font-weight: bold; }
+.campo input, .campo select, .campo textarea {
+  flex: 1 1 14rem;
+  padding: .4rem;
+  border: 1px solid #708090;
+  font: inherit;
+}
+
+button {
+  padding: .6rem 1.2rem;
+  background: #000;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #418eb6; color: #d0e8f7; }
+
+:is(input, select, textarea):focus-visible { outline: 3px solid var(--azul-claro); }
+input:user-invalid { border-color: #c62828; }
