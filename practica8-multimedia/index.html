@@ -15,34 +15,37 @@
 
     <section>
       <h2>Vídeo</h2>
-      <!-- controls: muestra los botones de reproducir, pausa y volumen
-           width: tamaño del reproductor; preload="metadata": solo descarga los datos básicos al cargar -->
-      <video controls width="640" preload="metadata">
-        <!-- varias fuentes: el navegador usa la primera que pueda reproducir -->
-        <source src="video/clase.mp4" type="video/mp4">
-        <source src="video/clase.webm" type="video/webm">
-        <!-- track: subtítulos; srclang: idioma; default: se activan por defecto -->
-        <track kind="subtitles" src="subs/clase-es.vtt" srclang="es" label="Español" default>
-        Tu navegador no admite vídeo HTML5. <!-- texto que solo ven los navegadores sin soporte -->
-      </video>
+      <!-- iframe: incrusta una página externa, aquí el reproductor de YouTube
+           title: descripción para lectores de pantalla; allowfullscreen: permite pantalla completa
+           loading="lazy": no se carga hasta que se acerca al usuario -->
+      <iframe src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ"
+              title="Big Buck Bunny, cortometraje de la Blender Foundation"
+              allowfullscreen loading="lazy"></iframe>
     </section>
 
     <section>
       <h2>Audio</h2>
-      <!-- <audio> funciona igual que <video>: controls y varias fuentes -->
+      <!-- controls: muestra los botones de reproducir, pausa y volumen
+           varias fuentes: el navegador usa la primera que pueda reproducir -->
       <audio controls>
         <source src="audio/tono.ogg" type="audio/ogg">
         <source src="audio/tono.mp3" type="audio/mpeg">
-        Tu navegador no admite el elemento audio.
+        Tu navegador no admite el elemento audio. <!-- texto que solo ven los navegadores sin soporte -->
       </audio>
     </section>
 
     <section>
-      <h2>Dibujo con canvas: bandera de España</h2>
-      <!-- canvas: superficie de dibujo en blanco; se pinta con JavaScript. width y height en píxeles -->
-      <canvas id="bandera" width="300" height="200">
-        Tu navegador no admite canvas.
-      </canvas>
+      <h2>Imágenes que pasan solas</h2>
+      <!-- Presentación automática solo con CSS: las imágenes se apilan y cada una
+           aparece y desaparece con una animación (ver estilos.css) -->
+      <div class="presentacion">
+        <!-- alt: texto alternativo de cada imagen (accesibilidad) -->
+        <img src="img/amanecer.jpg" alt="Amanecer sobre el mar" width="800" height="450">
+        <img src="img/montanas.jpg" alt="Montañas con nieve" width="800" height="450">
+        <img src="img/ciudad.jpg" alt="Ciudad de noche" width="800" height="450">
+        <img src="img/bosque.jpg" alt="Bosque de pinos" width="800" height="450">
+        <img src="img/teatro-falla.jpg" alt="Gran Teatro Falla de Cádiz" width="547" height="365">
+      </div>
     </section>
 
   </main>
@@ -50,24 +53,5 @@
   <footer>
     <p>&copy; 2026 Mi sitio</p> <!-- &copy; es el símbolo © -->
   </footer>
-
-  <script>
-    const canvas = document.getElementById("bandera"); // busca el canvas por su id
-    const ctx = canvas.getContext("2d");               // ctx: el "pincel" para dibujar en 2D
-
-    // fillStyle: color de relleno; fillRect(x, y, ancho, alto): rectángulo relleno
-    ctx.fillStyle = "red";
-    ctx.fillRect(0, 0, 300, 50);      // franja roja superior
-    ctx.fillStyle = "yellow";
-    ctx.fillRect(0, 50, 300, 100);    // franja amarilla central (el doble de alta)
-    ctx.fillStyle = "red";
-    ctx.fillRect(0, 150, 300, 50);    // franja roja inferior
-
-    // círculo: beginPath() empieza la figura; arc(x, y, radio, ángulo inicial, ángulo final)
-    ctx.beginPath();
-    ctx.arc(150, 100, 25, 0, 2 * Math.PI);  // 2 * PI = círculo completo (radianes)
-    ctx.fillStyle = "navy";
-    ctx.fill();                             // rellena la figura
-  </script>
 </body>
 </html>

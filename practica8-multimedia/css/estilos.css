@@ -17,7 +17,51 @@ main { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }  /* auto en los
 
 section { margin-bottom: 2rem; }
 
-/* vídeo y canvas: nunca más anchos que su contenedor (se adaptan al móvil) */
-video, canvas { max-width: 100%; height: auto; border: 1px solid #000; }
-
 audio { width: 100%; }
+
+/* vídeo: ocupa todo el ancho y mantiene la proporción 16:9 */
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
+
+/* ---- Presentación de imágenes ---- */
+
+/* contenedor: caja con proporción 16:9 donde se apilan las imágenes */
+.presentacion {
+  position: relative;        /* sirve de referencia para las imágenes absolute */
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #000;
+  overflow: hidden;          /* recorta lo que se salga de la caja */
+}
+
+/* todas las imágenes se colocan una encima de otra y empiezan invisibles */
+.presentacion img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;         /* rellena la caja sin deformar la imagen */
+  opacity: 0;
+  animation: pase 25s infinite;   /* ciclo de 25 s (5 imágenes x 5 s), se repite siempre */
+}
+
+/* animation-delay: cada imagen empieza 5 s después de la anterior */
+.presentacion img:nth-child(1) { animation-delay: 0s; }
+.presentacion img:nth-child(2) { animation-delay: 5s; }
+.presentacion img:nth-child(3) { animation-delay: 10s; }
+.presentacion img:nth-child(4) { animation-delay: 15s; }
+.presentacion img:nth-child(5) { animation-delay: 20s; }
+
+/* @keyframes: pasos de la animación (0% = inicio, 100% = fin del ciclo)
+   aparece (0-4%), se queda visible (hasta 20%) y desaparece (20-24%) */
+@keyframes pase {
+  0%   { opacity: 0; }
+  4%   { opacity: 1; }
+  20%  { opacity: 1; }
+  24%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* accesibilidad: si el usuario prefiere menos movimiento, se muestra solo la primera imagen */
+@media (prefers-reduced-motion: reduce) {
+  .presentacion img { animation: none; }
+  .presentacion img:first-child { opacity: 1; }
+}
