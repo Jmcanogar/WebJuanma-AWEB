@@ -22,14 +22,15 @@ puntos.className = "puntos";
 fichas.forEach((ficha, i) => {
   const punto = document.createElement("button");
   punto.setAttribute("aria-label", "Ir al personaje " + (i + 1));
-  punto.addEventListener("click", () => mostrar(i));   // al pulsar un punto, va a esa ficha
+  punto.addEventListener("click", () => mostrar(i, true));   // al pulsar un punto, va a esa ficha
   puntos.appendChild(punto);
 });
 
 carrusel.append(anterior, siguiente, puntos);
 
 // Muestra la ficha número n
-function mostrar(n) {
+// sonar = true cuando el usuario elige la ficha (los navegadores solo dejan sonar tras un clic o tecla)
+function mostrar(n, sonar) {
   // el resto con % hace que después de la última vuelva a la primera (y al revés)
   actual = (n + fichas.length) % fichas.length;
 
@@ -42,7 +43,8 @@ function mostrar(n) {
     if (!clip) return;
     if (!clip.dataset.src) clip.dataset.src = clip.src;     // guarda la dirección original
     if (i === actual) {
-      if (!clip.getAttribute("src")) clip.src = clip.dataset.src;
+      // autoplay=1 hace que el clip empiece solo; sin él se carga parado
+      clip.src = clip.dataset.src + (sonar ? "?autoplay=1&rel=0" : "");
     } else {
       clip.removeAttribute("src");                          // sin src el vídeo deja de sonar
     }
@@ -50,13 +52,13 @@ function mostrar(n) {
   carrusel.querySelectorAll("audio").forEach(a => a.pause());   // por si hay un <audio> propio
 }
 
-anterior.addEventListener("click", () => mostrar(actual - 1));
-siguiente.addEventListener("click", () => mostrar(actual + 1));
+anterior.addEventListener("click", () => mostrar(actual - 1, true));
+siguiente.addEventListener("click", () => mostrar(actual + 1, true));
 
 // Teclado: flechas izquierda y derecha
 document.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") mostrar(actual - 1);
-  if (e.key === "ArrowRight") mostrar(actual + 1);
+  if (e.key === "ArrowLeft") mostrar(actual - 1, true);
+  if (e.key === "ArrowRight") mostrar(actual + 1, true);
 });
 
 mostrar(0);   // al cargar, muestra la primera ficha
