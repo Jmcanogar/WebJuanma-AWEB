@@ -77,12 +77,11 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
 .ficha h3 { margin: .75rem 0 0; }
 .ficha p { margin: 0; }
 
-/* contain: la imagen se ve entera, sin recortar; el fondo gris rellena los huecos */
+/* las cuatro imágenes miden lo mismo (16:9); cover rellena el cuadro recortando lo que sobre */
 .ficha img {
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: #eee;
+  object-fit: cover;
   border: 1px solid #000;
 }
 
