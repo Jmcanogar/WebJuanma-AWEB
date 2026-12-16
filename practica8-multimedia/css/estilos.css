@@ -111,6 +111,9 @@ iframe { display: block; width: 100%; aspect-ratio: 16 / 9; }
 }
 .ficha p { margin: 0; }
 
+/* reproductor del bankai: mismo marco que las imágenes, 16:9 y algo más bajo que la foto */
+.clip { margin-top: .75rem; aspect-ratio: 16 / 9; }
+
 /* sin JavaScript se ven todas seguidas; con JavaScript (.js) solo la que tiene la clase "activa" */
 .ficha { margin-bottom: 1.5rem; }
 .carrusel.js .ficha { display: none; margin-bottom: 0; }

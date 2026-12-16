@@ -36,8 +36,18 @@ function mostrar(n) {
   fichas.forEach((ficha, i) => ficha.classList.toggle("activa", i === actual));
   puntos.querySelectorAll("button").forEach((p, i) => p.classList.toggle("activo", i === actual));
 
-  // si hay audio sonando en otra ficha, lo para
-  carrusel.querySelectorAll("audio").forEach(a => a.pause());
+  // para el sonido de las fichas ocultas: quita el src de su vídeo y lo vuelve a poner al mostrarla
+  fichas.forEach((ficha, i) => {
+    const clip = ficha.querySelector(".clip");
+    if (!clip) return;
+    if (!clip.dataset.src) clip.dataset.src = clip.src;     // guarda la dirección original
+    if (i === actual) {
+      if (!clip.getAttribute("src")) clip.src = clip.dataset.src;
+    } else {
+      clip.removeAttribute("src");                          // sin src el vídeo deja de sonar
+    }
+  });
+  carrusel.querySelectorAll("audio").forEach(a => a.pause());   // por si hay un <audio> propio
 }
 
 anterior.addEventListener("click", () => mostrar(actual - 1));
