@@ -80,6 +80,7 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
 /* las cuatro imágenes miden lo mismo (16:9); cover rellena el cuadro recortando lo que sobre */
 .ficha img {
   width: 100%;
+  height: auto;              /* anula el height="540" del HTML: la altura sale del aspect-ratio */
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border: 1px solid #000;
