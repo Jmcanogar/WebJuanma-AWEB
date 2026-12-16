@@ -45,7 +45,14 @@ button {
   border: 1px solid #000;
   font-weight: bold;
   cursor: pointer;           /* cursor de mano al pasar por encima */
+  transition: background-color .2s, color .2s;   /* el cambio de hover es suave, no brusco */
 }
+
+/* :hover = cuando el cursor está encima; el botón invierte colores (fondo negro, letra blanca) */
+button:hover { background: #000; color: #fff; }
+
+/* hover en los campos: fondo gris muy claro para indicar cuál estás señalando */
+.campo input:hover, .campo select:hover, .campo textarea:hover { background: #eee; }
 
 /* contorno visible al seleccionar un campo con el teclado (accesibilidad) */
 :is(input, select, textarea):focus-visible { outline: 3px solid #000; }
