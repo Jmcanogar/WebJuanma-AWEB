@@ -40,7 +40,7 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
   width: 100%; height: 100%;
   object-fit: cover;         /* rellena la caja sin deformar la imagen */
   opacity: 0;
-  animation: pase 25s infinite;   /* ciclo de 25 s (5 imágenes x 5 s), se repite siempre */
+  animation: pase 20s infinite;   /* ciclo de 20 s (4 imágenes x 5 s), se repite siempre */
 }
 
 /* animation-delay: cada imagen empieza 5 s después de la anterior */
@@ -48,15 +48,14 @@ iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #000; }
 .presentacion img:nth-child(2) { animation-delay: 5s; }
 .presentacion img:nth-child(3) { animation-delay: 10s; }
 .presentacion img:nth-child(4) { animation-delay: 15s; }
-.presentacion img:nth-child(5) { animation-delay: 20s; }
 
 /* @keyframes: pasos de la animación (0% = inicio, 100% = fin del ciclo)
-   aparece (0-4%), se queda visible (hasta 20%) y desaparece (20-24%) */
+   aparece (0-5%), se queda visible (hasta 25%) y desaparece (25-30%) */
 @keyframes pase {
   0%   { opacity: 0; }
-  4%   { opacity: 1; }
-  20%  { opacity: 1; }
-  24%  { opacity: 0; }
+  5%   { opacity: 1; }
+  25%  { opacity: 1; }
+  30%  { opacity: 0; }
   100% { opacity: 0; }
 }
 
